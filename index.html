@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemPedia — База знаний драгоценных камней</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <span class="logo__icon">💎</span>
+                    <h1 class="logo__text">GemPedia</h1>
+                    <span class="logo__icon">💎</span>
+                </div>
+                <nav class="nav">
+                    <a href="#catalog" class="nav__link">Каталог</a>
+                    <a href="#mohs-scale" class="nav__link">Шкала Мооса</a>
+                    <a href="#quizzes" class="nav__link">Квизы</a>
+                    <a href="#about" class="nav__link">О проекте</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-box__input" placeholder="Поиск камня...">
+                    <span class="search-box__icon">🔍</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Сменить тему">
+                    🌙
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="hero__particles" id="particles"></div>
+        <div class="container">
+            <div class="hero__content">
+                <h2 class="hero__title">Мир драгоценных камней</h2>
+                <p class="hero__subtitle">Интерактивная база знаний для ювелиров и ценителей камней</p>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" id="gemsCount">0</span>
+                        <span class="hero__stat-label">Камней</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" data-count="4">0</span>
+                        <span class="hero__stat-label">Категорий</span>
+                    </div>
+                    <div class="hero__stat">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фильтры -->
+    <section class="filters" id="catalog">
+        <div class="container">
+            <h3 class="section-title">Каталог камней</h3>
+            <div class="filters__buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="precious">Драгоценные</button>
+                <button class="filter-btn" data-filter="semi-precious">Полудрагоценные</button>
+                <button class="filter-btn" data-filter="organic">Органические</button>
+                <button class="filter-btn" data-filter="rare">Редкие</button>
+            </div>
+            <div class="sort-box">
+                <label for="sortSelect" class="sort-box__label">Сортировка:</label>
+                <select id="sortSelect" class="sort-box__select">
+                    <option value="default">По умолчанию</option>
+                    <option value="hardness-desc">Твёрдость: по убыванию (10 → 1)</option>
+                    <option value="hardness-asc">Твёрдость: по возрастанию (1 → 10)</option>
+                    <option value="rarity-desc">Редкость: от самых редких</option>
+                    <option value="rarity-asc">Редкость: от распространённых</option>
+                    <option value="refraction-desc">Преломление: по убыванию</option>
+                    <option value="refraction-asc">Преломление: по возрастанию</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карточки камней -->
+    <section class="gems-section">
+        <div class="container">
+            <div class="gems-grid" id="gemsGrid">
+                <!-- Карточки генерируются через JavaScript -->
+            </div>
+        </div>
+    </section>
+    <!-- Новая секция после .gems-section -->
+    <section class="mohs-section" id="mohs-scale">
+        <div class="container">
+            <h2 class="section-title">Интерактивная шкала Мооса</h2>
+            <p class="mohs-section__subtitle">
+                Перетащите камни из пула на шкалу или в зону сравнения, чтобы проверить их относительную твёрдость
+            </p>
+
+            <!-- Зона быстрого сравнения (Scratch Test) -->
+            <div class="mohs-compare">
+                <div class="mohs-compare__header">
+                    <h3>🧪 Тест на царапание (сравнение двух камней)</h3>
+                    <button class="mohs-btn-reset" id="resetCompareBtn" type="button">Очистить</button>
+                </div>
+                <div class="mohs-compare__arena">
+                    <div class="mohs-slot" id="compareSlotA" data-slot="A">
+                        <span class="mohs-slot__placeholder">Перетащите камень №1</span>
+                    </div>
+                    <div class="mohs-compare__verdict" id="compareVerdict">
+                        Выберите два камня для сравнения
+                    </div>
+                    <div class="mohs-slot" id="compareSlotB" data-slot="B">
+                        <span class="mohs-slot__placeholder">Перетащите камень №2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пул камней для перетаскивания -->
+            <div class="mohs-pool-wrapper">
+                <div class="mohs-pool__controls">
+                    <input type="text" id="mohsSearch" class="mohs-pool__search" placeholder="Быстрый поиск камня...">
+                    <span class="mohs-pool__hint">💡 Подсказка: перетащите карточку на шкалу ниже или в слот сравнения</span>
+                </div>
+                <div class="mohs-pool" id="mohsPool"></div>
+            </div>
+
+            <!-- Визуальная шкала от 1 до 10 -->
+            <div class="mohs-board" id="mohsBoard"></div>
+        </div>
+    </section>
+    <!-- ===== СЕКЦИЯ КВИЗОВ ===== -->
+    <section class="quizzes-section" id="quizzes">
+        <div class="container">
+            <h2 class="section-title">Интерактивные квизы</h2>
+            <p class="quizzes-section__subtitle">Проверьте свои знания геммологии или подберите талисман по знаку зодиака</p>
+
+            <!-- Переключатель режимов -->
+            <div class="quiz-tabs">
+                <button class="quiz-tab active" data-quiz="guess">💎 Угадай камень по описанию</button>
+                <button class="quiz-tab" data-quiz="zodiac">♈ Камень по знаку зодиака</button>
+            </div>
+
+            <!-- КВИЗ 1: Угадай камень -->
+            <div class="quiz-card" id="quizGuess">
+                <div id="guessGameArea">
+                    <div class="quiz-progress">
+                        <span id="guessStep">Вопрос 1 из 5</span>
+                        <span id="guessScore">Счёт: 0</span>
+                    </div>
+                    <div class="quiz-question-box">
+                        <span class="quiz-badge" id="guessHintCategory">Категория</span>
+                        <p class="quiz-question-text" id="guessDescription">Загрузка вопроса...</p>
+                    </div>
+                    <div class="quiz-options" id="guessOptions"></div>
+                    <div class="quiz-footer">
+                        <span class="quiz-feedback" id="guessFeedback"></span>
+                        <button class="quiz-btn-primary" id="guessNextBtn" style="display: none;">Следующий вопрос →</button>
+                    </div>
+                </div>
+
+                <!-- Экран результатов Квиза 1 -->
+                <div class="quiz-result" id="guessResultArea" style="display: none;">
+                    <div class="quiz-result__icon" id="guessResultIcon">🏆</div>
+                    <h3 class="quiz-result__title" id="guessResultTitle">Отличный результат!</h3>
+                    <p class="quiz-result__text" id="guessResultText">Вы угадали 5 из 5 камней.</p>
+                    <button class="quiz-btn-primary" id="guessRestartBtn">Сыграть ещё раз</button>
+                </div>
+            </div>
+
+            <!-- КВИЗ 2: Знак зодиака -->
+            <div class="quiz-card" id="quizZodiac" style="display: none;">
+                <p class="quiz-zodiac__prompt">Выберите ваш знак зодиака, чтобы узнать, какой самоцвет из базы GemPedia подходит вам лучше всего:</p>
+                <div class="zodiac-grid" id="zodiacGrid"></div>
+
+                <div class="zodiac-result" id="zodiacResult" style="display: none;">
+                    <div class="zodiac-result__header">
+                        <span class="zodiac-result__icon" id="zodiacGemIcon">💎</span>
+                        <div>
+                            <span class="zodiac-result__sign" id="zodiacSignTitle">Овен</span>
+                            <h3 class="zodiac-result__gem" id="zodiacGemName">Алмаз</h3>
+                        </div>
+                    </div>
+                    <p class="zodiac-result__desc" id="zodiacReason"></p>
+                    <button class="quiz-btn-primary" id="zodiacOpenModalBtn">Подробнее о камне →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="gemModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <div class="modal__header">
+                <div class="modal__gem-icon" id="modalIcon"></div>
+                <div class="modal__title-block">
+                    <h2 class="modal__title" id="modalTitle"></h2>
+                    <span class="modal__category" id="modalCategory"></span>
+                </div>
+            </div>
+            <div class="modal__body">
+                <div class="modal__info-grid">
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Формула</span>
+                        <span class="modal__info-value" id="modalFormula"></span>
+                    </div>
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Твёрдость (Моос)</span>
+                        <span class="modal__info-value" id="modalHardness"></span>
+                    </div>
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Плотность</span>
+                        <span class="modal__info-value" id="modalDensity"></span>
+                    </div>
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Сингония</span>
+                        <span class="modal__info-value" id="modalCrystal"></span>
+                    </div>
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Показатель преломления</span>
+                        <span class="modal__info-value" id="modalRefraction"></span>
+                    </div>
+                    <div class="modal__info-item">
+                        <span class="modal__info-label">Месторождения</span>
+                        <span class="modal__info-value" id="modalDeposits"></span>
+                    </div>
+                </div>
+                <div class="modal__description">
+                    <h4>Описание</h4>
+                    <p id="modalDescription"></p>
+                </div>
+                <div class="modal__properties">
+                    <h4>Применение в ювелирном деле</h4>
+                    <p id="modalUsage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секция "О проекте" -->
+    <section class="about" id="about">
+        <div class="container">
+            <h3 class="section-title">О проекте</h3>
+            <div class="about__content">
+                <div class="about__card">
+                    <div class="about__card-icon">📚</div>
+                    <h4>База знаний</h4>
+                    <p>Подробная информация о каждом камне: физические свойства, месторождения, применение</p>
+                </div>
+                <div class="about__card">
+                    <div class="about__card-icon">🔬</div>
+                    <h4>Научный подход</h4>
+                    <p>Данные основаны на геммологических исследованиях и стандартах</p>
+                </div>
+                <div class="about__card">
+                    <div class="about__card-icon">💍</div>
+                    <h4>Для профессионалов</h4>
+                    <p>Инструмент для ювелиров, геммологов и коллекционеров</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <span class="logo__icon">💎</span>
+                    <span class="logo__text">GemPedia</span>
+                    <p class="footer__desc">База знаний драгоценных камней</p>
+                </div>
+                <div class="footer__links">
+                    <h5>Навигация</h5>
+                    <a href="#catalog">Каталог</a>
+                    <a href="#about">О проекте</a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 GemPedia. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
